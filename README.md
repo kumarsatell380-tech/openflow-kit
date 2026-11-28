@@ -1,2 +1,3 @@
-# openflow-kit
-A lightweight Python and JavaScript workflow automation toolkit.
+# OpenFlow Kit
+
+Starter project structure for OpenFlow Kit.
