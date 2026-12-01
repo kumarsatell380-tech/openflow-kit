@@ -1,1 +1,4 @@
-body { font-family: sans-serif; margin: 2rem; }
+body { font-family: sans-serif; margin: 1.5rem; background: #111; color: #eee; }
+input, select, button { font-size: 1rem; padding: 0.6rem; margin: 0.3rem 0; width: 100%; box-sizing: border-box; }
+button { background: #2ea043; color: #fff; border: 0; border-radius: 6px; }
+pre { background: #1c1c1c; padding: 1rem; border-radius: 6px; white-space: pre-wrap; }
