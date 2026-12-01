@@ -20,3 +20,10 @@ def test_run_echo():
 def test_unknown_agent():
     r = app.test_client().post("/run", json={"agent": "nope"})
     assert r.status_code == 404
+
+
+def test_wordcount():
+    r = app.test_client().post("/run", json={"agent": "wordcount", "task": "hello big world"})
+    data = r.get_json()
+    assert data["words"] == 3
+    assert data["characters"] == 15
