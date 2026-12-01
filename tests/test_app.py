@@ -1,0 +1,22 @@
+from app import app
+
+
+def test_home():
+    r = app.test_client().get("/")
+    assert r.status_code == 200
+    assert r.get_json()["status"] == "OpenFlow Kit running"
+
+
+def test_list_agents():
+    r = app.test_client().get("/agents")
+    assert "echo" in r.get_json()["agents"]
+
+
+def test_run_echo():
+    r = app.test_client().post("/run", json={"agent": "echo", "task": "hi"})
+    assert r.get_json()["result"] == "hi"
+
+
+def test_unknown_agent():
+    r = app.test_client().post("/run", json={"agent": "nope"})
+    assert r.status_code == 404
