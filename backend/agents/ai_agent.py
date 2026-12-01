@@ -18,7 +18,7 @@ class AIAgent(BaseAgent):
         key = os.getenv("GROQ_API_KEY")
         if not key:
             return {"agent": self.name, "error": "GROQ_API_KEY not set"}
-        model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+        model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         try:
             r = requests.post(
                 API_URL,
