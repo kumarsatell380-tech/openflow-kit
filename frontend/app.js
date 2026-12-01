@@ -13,6 +13,7 @@ fetch("/agents")
   });
 
 document.getElementById("run").addEventListener("click", async () => {
+  output.textContent = "...";
   const res = await fetch("/run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -21,5 +22,9 @@ document.getElementById("run").addEventListener("click", async () => {
       task: document.getElementById("task").value,
     }),
   });
-  output.textContent = JSON.stringify(await res.json(), null, 2);
+  const data = await res.json();
+  output.textContent =
+    data.agent === "ai"
+      ? data.result || data.error
+      : JSON.stringify(data, null, 2);
 });
